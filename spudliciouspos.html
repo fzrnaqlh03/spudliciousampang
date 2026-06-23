@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spudlicious Ampang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Dancing+Script:wght@700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: #FDF3E7;
+  color: #2C1B0E;
+  min-height: 100vh;
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  background: #FDF3E7;
+  padding: 24px 16px 18px;
+  text-align: center;
+  border-bottom: 2px solid #F0E0CC;
+}
+.brand-name {
+  font-family: 'Dancing Script', 'Brush Script MT', cursive;
+  font-size: clamp(2.4rem, 9vw, 3.6rem);
+  font-weight: 700;
+  color: #C0392B;
+  line-height: 1;
+  letter-spacing: 1px;
+}
+.brand-sub {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(0.75rem, 3vw, 1rem);
+  font-weight: 800;
+  color: #2C1B0E;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+/* ===== NAV ===== */
+nav {
+  background: #C0392B;
+  display: flex;
+  border-bottom: 3px solid #922B21;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+nav button {
+  background: none; border: none;
+  padding: 13px 20px;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 14px; font-weight: 700;
+  color: #FCEFDD; opacity: 0.7;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -3px;
+  white-space: nowrap; flex-shrink: 0;
+}
+nav button.active { opacity: 1; border-bottom: 3px solid #fff; color: #fff; }
+
+/* ===== SUBNAV ===== */
+.subnav {
+  display: flex; background: #FFFDF8;
+  border-bottom: 2px solid #F0E4D4;
+  overflow-x: auto; -webkit-overflow-scrolling: touch;
+}
+.subnav button {
+  background: none; border: none; padding: 11px 16px;
+  cursor: pointer; font-family: 'Poppins', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: #99593D; border-bottom: 3px solid transparent;
+  margin-bottom: -2px; white-space: nowrap; flex-shrink: 0;
+}
+.subnav button.active { color: #C0392B; border-bottom: 3px solid #C0392B; }
+
+/* ===== MAIN ===== */
+main { padding: 16px; max-width: 1040px; margin: 0 auto; }
+.panel { display: none; }
+.panel.active { display: block; }
+.sub-panel { display: none; }
+.sub-panel.active { display: block; }
+
+/* ===== CARDS ===== */
+.card {
+  background: #FFFDF8; border-radius: 16px; padding: 18px;
+  box-shadow: 0 2px 10px rgba(44,27,14,0.07);
+  margin-bottom: 16px; border: 1px solid #F0E0CC;
+}
+h2.section-title {
+  font-family: 'Baloo 2', 'Arial Rounded MT Bold', Arial, sans-serif;
+  font-size: 17px; color: #C0392B;
+  margin: 0 0 14px; font-weight: 800;
+}
+
+/* ===== TABLE — scrollable on mobile ===== */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 400px; }
+th, td { text-align: left; padding: 9px 8px; border-bottom: 1px solid #F0E4D4; }
+th { color: #99593D; font-size: 11px; text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap; }
+
+/* ===== FORMS ===== */
+input, select, textarea {
+  padding: 11px 12px; border: 1.5px solid #EAD8C5; border-radius: 10px;
+  font-size: 15px; width: 100%; background: #fff; color: #2C1B0E;
+  font-family: 'Poppins', sans-serif;
+  -webkit-appearance: none; appearance: none;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: #C0392B; }
+label {
+  font-size: 12px; color: #99593D; font-weight: 700;
+  display: block; margin-bottom: 5px; margin-top: 14px;
+}
+.form-row { display: flex; gap: 12px; }
+.form-row > div { flex: 1; min-width: 0; }
+@media (max-width: 500px) {
+  .form-row { flex-direction: column; gap: 0; }
+}
+
+/* ===== BUTTONS ===== */
+button.btn {
+  background: #C0392B; color: #fff; border: none;
+  padding: 13px 20px; border-radius: 12px;
+  cursor: pointer; font-size: 15px; font-weight: 700;
+  font-family: 'Poppins', sans-serif;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+button.btn:active { opacity: 0.85; }
+button.btn.secondary { background: #F0E4D4; color: #2C1B0E; }
+button.btn.green { background: #2E7D32; }
+
+/* ===== MENU GRID ===== */
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 10px;
+}
+@media (max-width: 480px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .card { padding: 14px; }
+  main { padding: 12px; }
+  h2.section-title { font-size: 15px; }
+}
+@media (max-width: 360px) {
+  .menu-grid { grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .menu-item { padding: 10px 8px; }
+  .menu-item .mname { font-size: 12px; }
+}
+.menu-item {
+  border: 2.5px solid #EAD8C5; border-radius: 12px; padding: 12px;
+  cursor: pointer; background: #fff;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, background 0.15s;
+  position: relative;
+}
+.menu-item:active { opacity: 0.8; }
+.menu-item.selected {
+  border-color: #C0392B;
+  background: #FFF0EE;
+}
+.menu-item .mname { font-weight: 700; font-size: 13px; }
+.menu-item .mprice { color: #C0392B; font-weight: 700; font-size: 13px; margin-top: 3px; }
+.menu-item .qty-badge {
+  position: absolute; top: -8px; right: -8px;
+  background: #C0392B; color: #fff;
+  width: 22px; height: 22px; border-radius: 50%;
+  font-size: 12px; font-weight: 800;
+  display: flex; align-items: center; justify-content: center;
+  display: none;
+}
+.menu-item.selected .qty-badge { display: flex; }
+
+/* ===== TOAST ===== */
+.toast {
+  position: fixed;
+  bottom: 24px; left: 50%;
+  transform: translateX(-50%) translateY(80px);
+  background: #2C1B0E; color: #FCEFDD;
+  padding: 13px 22px; border-radius: 40px;
+  font-size: 14px; font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+  z-index: 9999;
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.35s;
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  display: flex; align-items: center; gap: 8px;
+}
+.toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+.toast .toast-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: #4CAF50; flex-shrink: 0;
+}
+
+/* ===== ADDON ROW ===== */
+.addon-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px 14px; background: #FFF6EC;
+  border-radius: 10px; border: 1.5px solid #F0D4B8;
+}
+.addon-row .ainfo { flex: 1; min-width: 0; }
+.addon-row .aname { font-weight: 700; font-size: 14px; }
+.addon-row .aprice { color: #C0392B; font-size: 13px; }
+
+/* ===== CART ITEMS ===== */
+.cart-item {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 10px 0; border-bottom: 1px dashed #F0E4D4; gap: 8px;
+}
+.cart-item-name { font-size: 14px; font-weight: 600; flex: 1; min-width: 0; }
+.cart-item-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+.qty-btns { display: flex; align-items: center; gap: 6px; }
+.qty-btns button {
+  width: 28px; height: 28px; border-radius: 50%; border: none;
+  cursor: pointer; font-size: 16px; font-weight: 700;
+  display: flex; align-items: center; justify-content: center;
+  touch-action: manipulation;
+}
+.qty-btns .plus { background: #C0392B; color: #fff; }
+.qty-btns .minus { background: #EAD8C5; color: #2C1B0E; }
+.qty-btns .qnum { min-width: 22px; text-align: center; font-weight: 700; font-size: 15px; }
+.xbtn {
+  background: none; border: none; color: #B7491F;
+  cursor: pointer; font-size: 16px; font-weight: 700;
+  padding: 4px; touch-action: manipulation;
+}
+
+/* ===== TOTAL BOX ===== */
+.total-box {
+  background: #2C1B0E; color: #FCEFDD; border-radius: 12px;
+  padding: 14px 18px; display: flex; justify-content: space-between;
+  align-items: center; margin-top: 14px;
+}
+.total-box .lbl { font-size: 13px; opacity: 0.8; }
+.total-box .amt { font-size: 22px; font-weight: 800; color: #F0997B; }
+
+/* ===== WALK-IN LAYOUT ===== */
+.walkin-layout {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+  align-items: start;
+}
+@media (max-width: 680px) {
+  .walkin-layout { grid-template-columns: 1fr; }
+  .metric-grid { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 380px) {
+  .metric-grid { grid-template-columns: repeat(2, 1fr); }
+  .metric .mvalue { font-size: 18px; }
+}
+
+/* ===== METRICS ===== */
+.metric-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+}
+.metric {
+  background: #FFF6EC; border-radius: 12px; padding: 14px 16px;
+  border: 1px solid #F0D4B8;
+}
+.metric .mlabel { font-size: 11px; color: #99593D; font-weight: 700; text-transform: uppercase; letter-spacing: 0.4px; }
+.metric .mvalue { font-size: 22px; font-weight: 800; color: #2C1B0E; margin-top: 4px; font-family: 'Baloo 2', cursive; }
+
+/* ===== LOGIN ===== */
+.login-wrap { display: flex; justify-content: center; padding: 40px 16px; }
+.login-card { width: 100%; max-width: 340px; text-align: center; }
+.login-icon { font-size: 40px; margin-bottom: 10px; }
+
+/* ===== DIVIDERS ===== */
+.sdivider {
+  font-size: 12px; font-weight: 800; color: #99593D;
+  margin: 16px 0 10px; text-transform: uppercase; letter-spacing: 0.6px;
+  display: flex; align-items: center; gap: 8px;
+}
+.sdivider::after { content: ''; flex: 1; height: 1px; background: #F0E4D4; }
+.small { font-size: 12px; color: #99593D; line-height: 1.5; }
+
+/* ===== WS NOTE ===== */
+.ws-note {
+  background: #FFF0E0; border: 1.5px solid #F5C6A0; border-radius: 10px;
+  padding: 11px 14px; font-size: 13px; color: #7A3010;
+  margin-top: 14px; display: flex; align-items: flex-start;
+  gap: 8px; line-height: 1.6;
+}
+
+/* ===== RECEIPT MODAL ===== */
+.modal-overlay {
+  display: none; position: fixed; inset: 0;
+  background: rgba(28,15,7,0.65); z-index: 1000;
+  justify-content: center; align-items: center; padding: 16px;
+  overflow-y: auto;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+  background: #fff; border-radius: 20px;
+  width: 100%; max-width: 390px;
+  overflow: hidden; box-shadow: 0 12px 50px rgba(28,15,7,0.3);
+  margin: auto;
+}
+.receipt-checker {
+  background: repeating-conic-gradient(#C0392B 0% 25%, #9B2335 0% 50%) 0 0 / 12px 12px;
+  height: 12px;
+}
+.receipt-header { background: #1C0F07; color: #FCEFDD; padding: 18px 20px; text-align: center; }
+.receipt-header h3 { font-family: 'Baloo 2', cursive; font-size: 20px; margin: 6px 0 2px; }
+.receipt-header .rsub { font-size: 11px; color: #F0997B; }
+.receipt-body { padding: 18px 20px; }
+.receipt-ref { font-size: 22px; font-weight: 900; letter-spacing: 3px; text-align: center; color: #C0392B; margin: 8px 0; font-family: 'Baloo 2', cursive; }
+.receipt-info { background: #FFF6EC; border-radius: 8px; padding: 10px 12px; font-size: 13px; text-align: center; margin-bottom: 14px; line-height: 1.6; }
+.receipt-row { display: flex; justify-content: space-between; font-size: 13px; padding: 5px 0; border-bottom: 1px dashed #EAD8C5; }
+.receipt-total-row { display: flex; justify-content: space-between; font-size: 16px; font-weight: 800; color: #C0392B; padding: 10px 0 4px; }
+.receipt-footer { text-align: center; font-size: 11px; color: #99593D; padding: 4px 0 8px; }
+.receipt-ws { background: #FFF0E0; border-radius: 8px; padding: 9px 12px; font-size: 12px; text-align: center; color: #7A3010; margin: 8px 0; }
+
+/* ===== ADMIN HELLO BAR ===== */
+.admin-bar {
+  display: flex; justify-content: space-between; align-items: center;
+  flex-wrap: wrap; gap: 8px;
+  background: #FFFDF8; border-radius: 16px; padding: 14px 18px;
+  margin-bottom: 16px; border: 1px solid #F0E0CC;
+  box-shadow: 0 2px 10px rgba(44,27,14,0.07);
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand-name">Spudlicious</div>
+  <div class="brand-sub">Ampang</div>
+</header>
+
+<nav>
+  <button class="tab-btn active" data-tab="book">📅 Book a Slot</button>
+  <button class="tab-btn" data-tab="admin">🔒 Admin</button>
+</nav>
+<span id="saveStatus" style="display:none;"></span>
+
+<main>
+
+  <!-- ===================== BOOKING ===================== -->
+  <div class="panel active" id="book">
+    <div class="card">
+      <h2 class="section-title">Reserve your spud 🥔</h2>
+      <p class="small">Fill in your details, build your order, and pick a pickup time.</p>
+
+      <div class="form-row">
+        <div><label>Your name</label><input id="bkName" placeholder="e.g. Aqilah"></div>
+        <div><label>Phone number</label><input id="bkPhone" placeholder="e.g. 012-3456789" inputmode="numeric"></div>
+      </div>
+      <div class="form-row">
+        <div><label>Pickup date</label><input type="date" id="bkDate"></div>
+        <div>
+          <label>Pickup time</label>
+          <select id="bkTime">
+            <option value="">-- Select time --</option>
+            <option>8:30 PM</option>
+            <option>9:00 PM</option>
+            <option>9:30 PM</option>
+            <option>10:00 PM</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="sdivider">🥔 Choose your spud(s)</div>
+      <p class="small" style="margin-bottom:10px;">Tap to add — you can pick more than one!</p>
+      <div class="menu-grid" id="bookMenu"></div>
+
+      <div class="sdivider">✨ Add-on</div>
+      <div id="addonSection"></div>
+
+      <div class="sdivider">🛒 Your order</div>
+      <div id="bookCart"><p class="small">Nothing added yet — tap items above.</p></div>
+
+      <div class="total-box">
+        <span class="lbl">Total to pay</span>
+        <span class="amt" id="bookTotal">RM0.00</span>
+      </div>
+
+      <div class="sdivider">📝 Remarks / Special requests</div>
+      <textarea id="bkRemarks" placeholder="e.g. Extra chilli flakes, no onions, allergies…" rows="3"></textarea>
+      <p class="small" style="margin-top:5px;">Optional — leave blank if none.</p>
+
+      <div class="ws-note">
+        💬 <span>Payment will be collected via <b>WhatsApp</b> — we'll reach out once your booking is confirmed!</span>
+      </div>
+      <button class="btn" style="width:100%; margin-top:14px; padding:15px;" onclick="submitBooking()">
+        Confirm Booking ✓
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================== ADMIN ===================== -->
+  <div class="panel" id="admin">
+
+    <div id="loginView" class="login-wrap">
+      <div class="card login-card">
+        <div class="login-icon">🔐</div>
+        <h2 class="section-title" style="text-align:center;">Staff Sign In</h2>
+        <label>Username</label>
+        <input id="adminUser" placeholder="Username" autocomplete="username">
+        <label>Password</label>
+        <input id="adminPass" type="password" placeholder="Password" autocomplete="current-password">
+        <button class="btn" style="width:100%; margin-top:18px; padding:14px;" onclick="login()">Sign In</button>
+      </div>
+    </div>
+
+    <div id="dashboardView" style="display:none;">
+      <div class="admin-bar">
+        <span style="font-size:14px; font-weight:600;">👋 Hello, <b id="adminWho"></b></span>
+        <button class="btn secondary" style="padding:9px 16px; font-size:13px;" onclick="logout()">Sign out</button>
+      </div>
+
+      <div class="subnav">
+        <button class="subnav-btn active" data-sub="walkin">🧾 Walk-in Orders</button>
+        <button class="subnav-btn" data-sub="salesview">📊 Sales & Bookings</button>
+      </div>
+
+      <!-- Walk-in -->
+      <div class="sub-panel active" id="sub-walkin">
+        <div class="walkin-layout">
+          <div>
+            <div class="card">
+              <h2 class="section-title">Menu</h2>
+              <div class="sdivider">Main items</div>
+              <div class="menu-grid" id="walkinMenu"></div>
+              <div class="sdivider">Add-on</div>
+              <div id="walkinAddon"></div>
+            </div>
+          </div>
+          <div>
+            <div class="card">
+              <h2 class="section-title">Current order</h2>
+              <div id="walkinCart"><p class="small">Cart is empty.</p></div>
+              <div class="total-box">
+                <span class="lbl">Total</span>
+                <span class="amt" id="walkinTotal">RM0.00</span>
+              </div>
+              <button class="btn green" style="width:100%; margin-top:12px; padding:13px;" onclick="completeWalkin()">
+                Complete & Collect Payment ✓
+              </button>
+            </div>
+            <div class="card">
+              <h2 class="section-title">Today at a glance</h2>
+              <div class="metric-grid">
+                <div class="metric"><div class="mlabel">Orders today</div><div class="mvalue" id="todayCount">0</div></div>
+                <div class="metric"><div class="mlabel">Revenue today</div><div class="mvalue" id="todayRevenue">RM0</div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sales & Bookings -->
+      <div class="sub-panel" id="sub-salesview" style="margin-top:16px;">
+        <div class="card">
+          <h2 class="section-title">Daily overview</h2>
+          <div style="max-width:220px;">
+            <label>Select date</label>
+            <input type="date" id="adminDate" onchange="renderAdmin()">
+          </div>
+          <div class="metric-grid" style="margin-top:14px;">
+            <div class="metric"><div class="mlabel">Walk-ins</div><div class="mvalue" id="admOrders">0</div></div>
+            <div class="metric"><div class="mlabel">Bookings</div><div class="mvalue" id="admBookings">0</div></div>
+            <div class="metric"><div class="mlabel">Day revenue</div><div class="mvalue" id="admRevenue">RM0</div></div>
+            <div class="metric"><div class="mlabel">All-time</div><div class="mvalue" id="admAllTime">RM0</div></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Walk-in orders</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Time</th><th>Items</th><th>Total</th></tr></thead>
+              <tbody id="admOrdersTable"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2 class="section-title">Bookings</h2>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Customer</th><th>Phone</th><th>Pickup</th><th>Items</th><th>Remarks</th><th>Total</th><th></th></tr></thead>
+              <tbody id="admBookingsTable"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</main>
+
+<!-- RECEIPT MODAL -->
+<div class="modal-overlay" id="receiptModal">
+  <div class="modal">
+    <div class="receipt-checker"></div>
+    <div class="receipt-header">
+      <div style="font-size:28px;">🥔</div>
+      <h3>Spudlicious Ampang</h3>
+      <div class="rsub">Hot Potato. Happy You.</div>
+    </div>
+    <div class="receipt-body">
+      <div style="text-align:center; font-size:11px; color:#99593D; letter-spacing:1px; margin-bottom:4px;">BOOKING CONFIRMATION</div>
+      <div class="receipt-info" id="receiptInfo"></div>
+      <div id="receiptItems"></div>
+      <div id="receiptRemarks" style="display:none; background:#FFF6EC; border-radius:6px; padding:7px 10px; font-size:12px; color:#7A3010; margin:8px 0;"></div>
+      <div class="receipt-total-row"><span>Total to pay</span><span id="receiptTotal"></span></div>
+      <div class="receipt-ws">💬 Payment via <b>WhatsApp</b> — we'll reach out soon!</div>
+      <div class="receipt-footer">📍 Spudlicious, Ampang · Screenshot this as your proof</div>
+      <button class="btn" style="width:100%; margin-top:12px; padding:13px;" onclick="closeReceipt()">Done — See you soon! 🥔</button>
+    </div>
+    <div class="receipt-checker"></div>
+  </div>
+</div>
+
+<!-- Firebase SDKs -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span class="toast-dot"></span><span id="toastMsg"></span></div>
+
+<script>
+// ======================================================
+// FIREBASE CONFIG — paste your values from Firebase console
+// ======================================================
+const firebaseConfig = {
+  apiKey:            "AIzaSyA0CV57nN_xyZnEimU9s1uZFgUDPtiQyPc",
+  authDomain:        "spudlicious-6cee2.firebaseapp.com",
+  projectId:         "spudlicious-6cee2",
+  storageBucket:     "spudlicious-6cee2.firebasestorage.app",
+  messagingSenderId: "219104651800",
+  appId:             "1:219104651800:web:fbcd8b5957f3903067f16d"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.firestore();
+// ======================================================
+
+const MENU = [
+  { id:'bigmac',    name:'Big Mac Cheese',             price:20 },
+  { id:'bolognese', name:'Beef Bolognese',              price:18 },
+  { id:'carbonara', name:'Chicken Carbonara',           price:18 },
+  { id:'tunamayo',  name:'Tuna Mayo',                   price:18 },
+  { id:'beans',     name:'Baked Beans',                 price:12 },
+  { id:'signature', name:'Signature Combo (2 sauces)', price:22 },
+  { id:'mvp',       name:'MVP Combo (Big Mac + Tuna)', price:25 },
+];
+const ADDON = { id:'cheese', name:'Extra Cheese', price:3 };
+
+let state = { bookings:[], orders:[] };
+let bookCart = [], walkinCart = [], session = null;
+
+async function load() {
+  document.getElementById('bkDate').valueAsDate = new Date();
+  document.getElementById('adminDate').valueAsDate = new Date();
+  buildMenus(); renderBookCart(); renderWalkin();
+}
+// Save handled per-action via Firestore — no local save needed
+async function save() {}
+
+function uid()    { return Math.random().toString(36).slice(2,9).toUpperCase(); }
+function money(n) { return 'RM' + Number(n).toFixed(2); }
+function today()  { return new Date().toISOString().slice(0,10); }
+function now()    { return new Date().toTimeString().slice(0,5); }
+function esc(s)   { return String(s).replace(/[&<>"']/g, m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m])); }
+
+// TABS
+document.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.tab-btn').forEach(x => x.classList.toggle('active', x===b));
+  document.querySelectorAll('.panel').forEach(p => p.classList.toggle('active', p.id===b.dataset.tab));
+});
+
+// SUBNAV
+document.addEventListener('click', e => {
+  if (!e.target.classList.contains('subnav-btn')) return;
+  document.querySelectorAll('.subnav-btn').forEach(x => x.classList.toggle('active', x===e.target));
+  document.querySelectorAll('.sub-panel').forEach(p => p.classList.toggle('active', p.id==='sub-'+e.target.dataset.sub));
+  if (e.target.dataset.sub === 'salesview') renderAdmin();
+});
+
+// BUILD MENUS
+function buildMenus() {
+  document.getElementById('bookMenu').innerHTML = MENU.map(m => `
+    <div class="menu-item" id="bmi-${m.id}" onclick="addItem('${m.id}',false,'book')">
+      <div class="qty-badge" id="bmbadge-${m.id}">0</div>
+      <div class="mname">${m.name}</div>
+      <div class="mprice">${money(m.price)}</div>
+    </div>`).join('');
+
+  const addonHtml = `
+    <div class="addon-row">
+      <div class="ainfo">
+        <div class="aname">🧀 ${ADDON.name}</div>
+        <div class="aprice">${money(ADDON.price)} per serving</div>
+      </div>
+      <div class="qty-btns">
+        <button class="minus" onclick="changeAddon('book',-1)">−</button>
+        <span class="qnum" id="bookAddonQty">0</span>
+        <button class="plus" onclick="changeAddon('book',1)">+</button>
+      </div>
+    </div>`;
+  document.getElementById('addonSection').innerHTML = addonHtml;
+
+  document.getElementById('walkinMenu').innerHTML = MENU.map(m => `
+    <div class="menu-item" id="wmi-${m.id}" onclick="addItem('${m.id}',false,'walkin')">
+      <div class="qty-badge" id="wmbadge-${m.id}">0</div>
+      <div class="mname">${m.name}</div>
+      <div class="mprice">${money(m.price)}</div>
+    </div>`).join('');
+
+  document.getElementById('walkinAddon').innerHTML = `
+    <div class="addon-row">
+      <div class="ainfo">
+        <div class="aname">🧀 ${ADDON.name}</div>
+        <div class="aprice">${money(ADDON.price)} per serving</div>
+      </div>
+      <div class="qty-btns">
+        <button class="minus" onclick="changeAddon('walkin',-1)">−</button>
+        <span class="qnum" id="walkinAddonQty">0</span>
+        <button class="plus" onclick="changeAddon('walkin',1)">+</button>
+      </div>
+    </div>`;
+}
+
+// ITEMS
+function addItem(id, isAddon, ctx) {
+  const item = (isAddon ? [ADDON] : MENU).find(i => i.id===id);
+  const cart = ctx==='book' ? bookCart : walkinCart;
+  const ex = cart.find(c => c.id===id && c.isAddon===isAddon);
+  if (ex) ex.qty += 1; else cart.push({ id, name:item.name, price:item.price, qty:1, isAddon });
+  ctx==='book' ? renderBookCart() : renderWalkin();
+}
+function changeAddon(ctx, delta) {
+  const cart = ctx==='book' ? bookCart : walkinCart;
+  const ex = cart.find(c => c.id===ADDON.id && c.isAddon);
+  const nq = Math.max(0, (ex ? ex.qty : 0) + delta);
+  if (nq===0) {
+    if (ctx==='book') bookCart = bookCart.filter(c => !(c.id===ADDON.id && c.isAddon));
+    else walkinCart = walkinCart.filter(c => !(c.id===ADDON.id && c.isAddon));
+  } else if (!ex) {
+    (ctx==='book' ? bookCart : walkinCart).push({ id:ADDON.id, name:ADDON.name, price:ADDON.price, qty:nq, isAddon:true });
+  } else { ex.qty = nq; }
+  ctx==='book' ? renderBookCart() : renderWalkin();
+}
+function changeQty(id, isAddon, ctx, delta) {
+  const cart = ctx==='book' ? bookCart : walkinCart;
+  const item = cart.find(c => c.id===id && c.isAddon===isAddon);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) {
+    if (ctx==='book') bookCart = bookCart.filter(c => !(c.id===id && c.isAddon===isAddon));
+    else walkinCart = walkinCart.filter(c => !(c.id===id && c.isAddon===isAddon));
+  }
+  ctx==='book' ? renderBookCart() : renderWalkin();
+}
+function removeItem(id, isAddon, ctx) {
+  if (ctx==='book') bookCart = bookCart.filter(c => !(c.id===id && c.isAddon===isAddon));
+  else walkinCart = walkinCart.filter(c => !(c.id===id && c.isAddon===isAddon));
+  ctx==='book' ? renderBookCart() : renderWalkin();
+}
+
+// RENDER BOOK CART
+function renderBookCart() {
+  const ac = bookCart.find(c => c.isAddon);
+  document.getElementById('bookAddonQty').textContent = ac ? ac.qty : 0;
+  const el = document.getElementById('bookCart');
+  el.innerHTML = bookCart.length ? bookCart.map(c => `
+    <div class="cart-item">
+      <span class="cart-item-name">${esc(c.name)}</span>
+      <div class="cart-item-right">
+        <div class="qty-btns">
+          <button class="minus" onclick="changeQty('${c.id}',${c.isAddon},'book',-1)">−</button>
+          <span class="qnum">${c.qty}</span>
+          <button class="plus" onclick="changeQty('${c.id}',${c.isAddon},'book',1)">+</button>
+        </div>
+        <span style="min-width:54px; text-align:right; font-size:13px;">${money(c.price*c.qty)}</span>
+        <button class="xbtn" onclick="removeItem('${c.id}',${c.isAddon},'book')">✕</button>
+      </div>
+    </div>`).join('') : '<p class="small">Nothing added yet.</p>';
+  document.getElementById('bookTotal').textContent = money(bookCart.reduce((s,c) => s+c.price*c.qty, 0));
+  // Sync selected state on menu tiles
+  MENU.forEach(m => {
+    const tile = document.getElementById('bmi-'+m.id);
+    const badge = document.getElementById('bmbadge-'+m.id);
+    if (!tile) return;
+    const inCart = bookCart.find(c => c.id===m.id && !c.isAddon);
+    if (inCart) {
+      tile.classList.add('selected');
+      if (badge) { badge.textContent = inCart.qty; badge.style.display = 'flex'; }
+    } else {
+      tile.classList.remove('selected');
+      if (badge) badge.style.display = 'none';
+    }
+  });
+}
+
+// SUBMIT BOOKING
+async function submitBooking() {
+  const name  = document.getElementById('bkName').value.trim();
+  const phone = document.getElementById('bkPhone').value.trim();
+  const date  = document.getElementById('bkDate').value;
+  const time  = document.getElementById('bkTime').value;
+  if (!name || !phone || !date || !time) { alert('Please fill in all your details and pick a pickup time.'); return; }
+  if (!/^[0-9+\-\s]{7,15}$/.test(phone)) { alert('Phone number must contain numbers only (e.g. 012-3456789).'); return; }
+  if (!bookCart.length) { alert('Please add at least one item.'); return; }
+  const remarks = document.getElementById('bkRemarks').value.trim();
+  const ref = 'SPD-' + uid();
+  const total = bookCart.reduce((s,c) => s+c.price*c.qty, 0);
+  const booking = { id:uid(), ref, name, phone, date, time, remarks, createdAt:now(),
+    items: bookCart.map(c => ({ name:c.name, qty:c.qty, price:c.price })), total };
+  // Save to Firestore
+  try {
+    await db.collection('bookings').doc(booking.id).set(booking);
+    showReceipt(booking);
+    bookCart = []; renderBookCart();
+    document.getElementById('bkName').value = '';
+    document.getElementById('bkPhone').value = '';
+    document.getElementById('bkTime').value = '';
+    document.getElementById('bkRemarks').value = '';
+    document.getElementById('bookAddonQty').textContent = '0';
+  } catch(e) {
+    alert('Booking failed — please check your internet connection and try again.');
+    console.error(e);
+  }
+}
+
+// RECEIPT
+function showReceipt(b) {
+  document.getElementById('receiptInfo').innerHTML = `<b>${esc(b.name)}</b> · ${esc(b.phone)}<br>📅 ${b.date} &nbsp;⏰ ${b.time}`;
+  document.getElementById('receiptItems').innerHTML = b.items.map(i =>
+    `<div class="receipt-row"><span>${esc(i.name)} × ${i.qty}</span><span>${money(i.price*i.qty)}</span></div>`).join('');
+  const rEl = document.getElementById('receiptRemarks');
+  if (b.remarks) { rEl.textContent = '📝 ' + b.remarks; rEl.style.display = 'block'; }
+  else { rEl.style.display = 'none'; }
+  document.getElementById('receiptTotal').textContent = money(b.total);
+  document.getElementById('receiptModal').classList.add('open');
+}
+function closeReceipt() {
+  document.getElementById('receiptModal').classList.remove('open');
+  showToast('✅ Order received by admin!');
+}
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+// WALK-IN
+async function renderWalkin() {
+  const ac = walkinCart.find(c => c.isAddon);
+  const qel = document.getElementById('walkinAddonQty');
+  if (qel) qel.textContent = ac ? ac.qty : 0;
+  const el = document.getElementById('walkinCart');
+  el.innerHTML = walkinCart.length ? walkinCart.map(c => `
+    <div class="cart-item">
+      <span class="cart-item-name">${esc(c.name)}</span>
+      <div class="cart-item-right">
+        <div class="qty-btns">
+          <button class="minus" onclick="changeQty('${c.id}',${c.isAddon},'walkin',-1)">−</button>
+          <span class="qnum">${c.qty}</span>
+          <button class="plus" onclick="changeQty('${c.id}',${c.isAddon},'walkin',1)">+</button>
+        </div>
+        <span style="min-width:54px; text-align:right; font-size:13px;">${money(c.price*c.qty)}</span>
+        <button class="xbtn" onclick="removeItem('${c.id}',${c.isAddon},'walkin')">✕</button>
+      </div>
+    </div>`).join('') : '<p class="small">Cart is empty.</p>';
+  document.getElementById('walkinTotal').textContent = money(walkinCart.reduce((s,c) => s+c.price*c.qty, 0));
+  // Sync selected state on walk-in menu tiles
+  MENU.forEach(m => {
+    const tile = document.getElementById('wmi-'+m.id);
+    const badge = document.getElementById('wmbadge-'+m.id);
+    if (!tile) return;
+    const inCart = walkinCart.find(c => c.id===m.id && !c.isAddon);
+    if (inCart) {
+      tile.classList.add('selected');
+      if (badge) { badge.textContent = inCart.qty; badge.style.display = 'flex'; }
+    } else {
+      tile.classList.remove('selected');
+      if (badge) badge.style.display = 'none';
+    }
+  });
+  // Fetch today's orders from Firestore for the glance metrics
+  try {
+    const snap = await db.collection('orders').where('date','==',today()).get();
+    const todays = snap.docs.map(d => d.data());
+    document.getElementById('todayCount').textContent = todays.length;
+    document.getElementById('todayRevenue').textContent = money(todays.reduce((s,o) => s+o.total, 0));
+  } catch(e) {
+    document.getElementById('todayCount').textContent = '—';
+    document.getElementById('todayRevenue').textContent = '—';
+  }
+}
+async function completeWalkin() {
+  if (!walkinCart.length) return;
+  const order = { id:uid(), date:today(), time:now(),
+    items: walkinCart.map(c => `${c.name} ×${c.qty}`).join(', '),
+    total: walkinCart.reduce((s,c) => s+c.price*c.qty, 0),
+    fromBooking: false };
+  try {
+    await db.collection('orders').doc(order.id).set(order);
+    walkinCart = []; renderWalkin();
+  } catch(e) {
+    alert('Failed to save order. Check internet connection.');
+    console.error(e);
+  }
+}
+
+// ADMIN LOGIN
+function login() {
+  const u = document.getElementById('adminUser').value.trim();
+  const p = document.getElementById('adminPass').value.trim();
+  if (u==='admin' && p==='spud123') {
+    session = u;
+    document.getElementById('loginView').style.display = 'none';
+    document.getElementById('dashboardView').style.display = 'block';
+    document.getElementById('adminWho').textContent = u;
+    renderAdmin();
+  } else { alert('Wrong username or password.'); }
+}
+function logout() {
+  session = null;
+  document.getElementById('loginView').style.display = 'flex';
+  document.getElementById('dashboardView').style.display = 'none';
+  document.getElementById('adminUser').value = '';
+  document.getElementById('adminPass').value = '';
+}
+
+async function completeBooking(id) {
+  try {
+    const order = {
+      id: uid(), date: adminBookingsCache[id].date,
+      time: adminBookingsCache[id].createdAt || now(),
+      items: adminBookingsCache[id].items.map(i => i.name+' ×'+i.qty).join(', '),
+      total: adminBookingsCache[id].total, fromBooking: true
+    };
+    await db.collection('bookings').doc(id).update({ completed: true });
+    await db.collection('orders').doc(order.id).set(order);
+    renderAdmin();
+  } catch(e) { alert('Error. Check internet.'); console.error(e); }
+}
+
+// Cache for completeBooking to access booking data
+let adminBookingsCache = {};
+
+// ADMIN RENDER
+async function renderAdmin() {
+  const date = document.getElementById('adminDate').value || today();
+  // Show loading state
+  document.getElementById('admOrdersTable').innerHTML = '<tr><td colspan="3" class="small" style="padding:12px 8px;">Loading…</td></tr>';
+  document.getElementById('admBookingsTable').innerHTML = '<tr><td colspan="7" class="small" style="padding:12px 8px;">Loading…</td></tr>';
+  try {
+    // Fetch orders and bookings from Firestore for this date
+    const [ordersSnap, bookingsSnap] = await Promise.all([
+      db.collection('orders').where('date', '==', date).get(),
+      db.collection('bookings').where('date', '==', date).get()
+    ]);
+    const dayOrders   = ordersSnap.docs.map(d => d.data());
+    const dayBookings = bookingsSnap.docs.map(d => d.data());
+    // Cache bookings for completeBooking fn
+    adminBookingsCache = {};
+    dayBookings.forEach(b => adminBookingsCache[b.id] = b);
+    // All-time revenue
+    const allOrdersSnap = await db.collection('orders').get();
+    const allOrders = allOrdersSnap.docs.map(d => d.data());
+    document.getElementById('admOrders').textContent   = dayOrders.length;
+    document.getElementById('admBookings').textContent = dayBookings.length;
+    document.getElementById('admRevenue').textContent  = money(dayOrders.reduce((s,o) => s+o.total, 0));
+    document.getElementById('admAllTime').textContent  = money(allOrders.reduce((s,o) => s+o.total, 0));
+    document.getElementById('admOrdersTable').innerHTML = dayOrders.map(o =>
+      `<tr><td>${o.time}</td><td>${esc(o.items)}</td><td><b>${money(o.total)}</b></td></tr>`).join('')
+      || '<tr><td colspan="3" class="small" style="padding:12px 8px;">No walk-in orders this day.</td></tr>';
+    document.getElementById('admBookingsTable').innerHTML = dayBookings.map(b => `
+    <tr style="${b.completed ? 'opacity:0.65;' : ''}">
+      <td>${esc(b.name)}</td>
+      <td>${esc(b.phone)}</td>
+      <td>${b.time}</td>
+      <td class="small">${b.items.map(i => i.name+' ×'+i.qty).join(', ')}</td>
+      <td class="small" style="color:#7A3010;">${b.remarks ? '📝 '+esc(b.remarks) : '—'}</td>
+      <td><b>${money(b.total)}</b></td>
+      <td style="white-space:nowrap;">
+        <a href="https://wa.me/6${b.phone.replace(/[^0-9]/g,'')}" target="_blank"
+           style="display:inline-block;background:#25D366;color:#fff;border:none;padding:6px 10px;border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;">
+          💬 WA
+        </a>
+        ${b.completed
+          ? '<span style="display:inline-block;background:#E8F5E9;color:#2E7D32;border:1px solid #A5D6A7;padding:5px 10px;border-radius:8px;font-size:12px;font-weight:700;margin-left:4px;">✅ Paid</span>'
+          : `<button style="display:inline-block;background:#2E7D32;color:#fff;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;margin-left:4px;" onclick="completeBooking('${b.id}')">✓ Completed</button>`
+        }
+        <button style="display:inline-block;background:#C0392B;color:#fff;border:none;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:12px;font-weight:700;margin-left:4px;" onclick="removeBookingAdmin('${b.id}')">🗑 Del</button>
+      </td>
+    </tr>`).join('')
+      || '<tr><td colspan="7" class="small" style="padding:12px 8px;">No bookings this day.</td></tr>';
+  } catch(e) {
+    document.getElementById('admOrdersTable').innerHTML = '<tr><td colspan="3" class="small" style="padding:12px 8px;">Error loading — check internet.</td></tr>';
+    document.getElementById('admBookingsTable').innerHTML = '<tr><td colspan="7" class="small" style="padding:12px 8px;">Error loading — check internet.</td></tr>';
+    console.error(e);
+  }
+}
+async function removeBookingAdmin(id) {
+  if (!confirm('Delete this booking?')) return;
+  try {
+    await db.collection('bookings').doc(id).delete();
+    renderAdmin();
+  } catch(e) { alert('Error deleting. Check internet.'); console.error(e); }
+}
+
+load();
+</script>
+</body>
+</html>
